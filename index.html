@@ -60,14 +60,15 @@
     .brand .red { color: var(--accent); }
     nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); }
     nav a { color: #c5cede; font-size: .86rem; font-weight: 600; transition: .2s; }
-    nav a:hover, nav a.active { color: var(--accent); }
+    nav a:hover, nav a:focus-visible { color: #ff496c; }
+    nav a.active { color: var(--accent); }
     .nav-social { display: flex; gap: 8px; }
     .social-icon {
       width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%;
       display: grid; place-items: center; color: #bdc8d8; font-size: .72rem;
       font-weight: 800; transition: .25s;
     }
-    .social-icon:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); box-shadow: 0 0 18px rgba(56,217,255,.16); }
+    .social-icon:hover, .social-icon:focus-visible { border-color: #ff496c; color: #ff496c; transform: translateY(-3px); box-shadow: 0 0 18px rgba(255,73,108,.20); }
     .hero {
       min-height: 570px; position: relative; isolation: isolate; overflow: hidden;
       border-bottom: 1px solid var(--line);
@@ -111,26 +112,26 @@
       border: 1px solid var(--accent); color: white; background: linear-gradient(120deg, rgba(105,217,255,.18), rgba(105,217,255,.06));
       font-size: .82rem; font-weight: 800; letter-spacing: .3px; transition: .25s;
     }
-    .btn:hover { transform: translateY(-3px); background: var(--accent); box-shadow: 0 8px 28px rgba(105,217,255,.18); }
+    .btn:hover, .btn:focus-visible { transform: translateY(-3px); background: #ff496c; border-color: #ff496c; color: #fff; box-shadow: 0 8px 28px rgba(255,73,108,.22); }
     .btn.alt { border-color: rgba(56,217,255,.45); background: rgba(56,217,255,.06); }
-    .btn.alt:hover { background: var(--cyan); color: #06101a; box-shadow: 0 8px 28px rgba(56,217,255,.2); }
-    .intro-video-wrap {
-      position: relative; width: 100%; max-width: 370px; aspect-ratio: 16 / 10;
-      justify-self: center; overflow: hidden; border-radius: 18px;
-      border: 1px solid rgba(105,217,255,.48);
+    .btn.alt:hover, .btn.alt:focus-visible { background: #ff496c; border-color: #ff496c; color: #fff; box-shadow: 0 8px 28px rgba(255,73,108,.22); }
+    .about-video-wrap {
+      position: relative; width: 100%; max-width: 480px; aspect-ratio: 16 / 9;
+      justify-self: end; overflow: hidden; border-radius: 14px;
+      border: 1px solid rgba(105,217,255,.42);
       background: #071321;
-      box-shadow: 0 16px 48px rgba(0,0,0,.42), 0 0 28px rgba(105,217,255,.13);
+      box-shadow: 0 16px 42px rgba(0,0,0,.34), 0 0 24px rgba(105,217,255,.10);
       isolation: isolate;
     }
-    .intro-video {
+    .about-video {
       display: block; width: 100%; height: 100%; object-fit: cover;
-      filter: saturate(.78) brightness(.88) contrast(1.04);
+      filter: saturate(.82) brightness(.88) contrast(1.04);
     }
-    .intro-video-wrap::after {
+    .about-video-wrap::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(4,12,24,.04) 45%, rgba(4,12,24,.68));
+      background: linear-gradient(180deg, rgba(4,12,24,.02) 48%, rgba(4,12,24,.58));
     }
-    .video-caption {
+    .about-video-caption {
       position: absolute; z-index: 2; left: 14px; bottom: 11px;
       color: #c8efff; font-size: .58rem; font-weight: 800;
       letter-spacing: 2px; text-shadow: 0 2px 8px #000;
@@ -158,7 +159,8 @@
     h2 { font-size: clamp(1.8rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -.8px; }
     h2 span { color: var(--cyan); }
     .section-note { color: var(--muted); font-size: .86rem; max-width: 360px; }
-    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 55px; align-items: center; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .95fr; gap: 55px; align-items: center; }
+    @media (max-width: 760px) { .about-video-wrap { justify-self: start; max-width: 100%; } }
     .about-copy p { color: var(--muted); margin-top: 15px; max-width: 650px; }
     .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 13px; }
     .stat {
@@ -173,7 +175,7 @@
       border: 1px solid var(--line); border-radius: 13px; overflow: hidden;
       background: var(--surface); transition: .28s; min-width: 0;
     }
-    .project:hover { transform: translateY(-7px); border-color: rgba(56,217,255,.65); box-shadow: 0 15px 38px rgba(0,0,0,.3); }
+    .project:hover { transform: translateY(-7px); border-color: rgba(255,73,108,.75); box-shadow: 0 15px 38px rgba(0,0,0,.3); }
     .project-art {
       height: 180px; position: relative; overflow: hidden;
       background: linear-gradient(135deg,#102e48,#17132c 58%,#3a1020);
@@ -201,6 +203,7 @@
     .blog-card:hover { border-color: rgba(105,217,255,.45); transform: translateX(4px); }
     .blog-art { min-height: 100px; border-radius: 8px; display: grid; place-items: center; font-size: 2rem; background: linear-gradient(135deg,#142d48,#301020); }
     .blog-card small { color: #7f8da4; display: block; margin-top: 8px; font-size: .72rem; }
+    .simple-contact .contact-box { max-width: 560px; }
     .contact-box {
       border: 1px solid rgba(56,217,255,.24); border-radius: 14px; padding: 25px;
       background: linear-gradient(145deg, rgba(13,31,48,.8), rgba(10,13,24,.9));
@@ -245,7 +248,7 @@
       <a class="brand" href="#home"><span class="mark">✦</span>AZRA<span class="red">VEN</span></a>
       <nav aria-label="Main navigation">
         <a class="active" href="#home">Home</a><a href="#about">About</a>
-        <a href="#portfolio">Portfolio</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+        <a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-social">
         <a class="social-icon" href="#contact" aria-label="YouTube">YT</a>
@@ -259,7 +262,7 @@
     <section class="hero" id="home">
       <div class="wrap hero-inner">
         <div>
-          <div class="kicker">Personal portfolio & blog</div>
+          <div class="kicker">Personal portfolio & creative space</div>
           <h1>Hello, I'm<br><span class="name">AZRAVEN</span></h1>
           <p class="hero-lead">Welcome to my personal website.</p>
           <p class="hero-sub">A dreamer, learner and creator.</p>
@@ -268,12 +271,8 @@
             <a class="btn alt" href="#portfolio">View Projects</a>
           </div>
         </div>
-        <div class="intro-video-wrap">
-          <video class="intro-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="AZRAVEN cinematic intro video">
-            <source src="azraven-intro.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
-          <span class="video-caption">AZRAVEN / INTRO</span>
+        <div class="portrait-wrap">
+          <img class="portrait" src="profile.jpg" alt="AZRAVEN profile picture">
         </div>
         <div class="quote">“A mystery to the world,<br>a darkness to the few,<br>a masterpiece in my own darkness.”<strong>— AZRAVEN</strong></div>
       </div>
@@ -288,11 +287,12 @@
           <p>I'm a passionate learner, an anime enthusiast, and a creative soul. I'm always curious about learning something new and building things of my own.</p>
           <div class="actions"><a class="btn alt" href="#contact">Get in touch →</a></div>
         </div>
-        <div class="stats">
-          <div class="stat"><b>01</b><span>Anime enthusiast</span></div>
-          <div class="stat"><b>02</b><span>Creative explorer</span></div>
-          <div class="stat"><b>03</b><span>Lifelong learner</span></div>
-          <div class="stat"><b>04</b><span>Dream big</span></div>
+        <div class="about-video-wrap">
+          <video class="about-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="AZRAVEN cinematic intro video">
+            <source src="azraven-intro.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+          <span class="about-video-caption">AZRAVEN / BEYOND THE ORDINARY</span>
         </div>
       </div>
     </section>
@@ -312,29 +312,24 @@
       </div>
     </section>
 
-    <section id="blog">
-      <div class="wrap blog-contact">
-        <div>
-          <div class="section-head"><div><div class="section-label">Words & ideas</div><h2>Latest <span>Stories</span></h2></div></div>
-          <div class="blog-list">
-            <article class="blog-card"><div class="blog-art">影</div><div><span class="tag">Personal thoughts</span><h3>The Power of Solitude</h3><p>Sometimes quiet moments help us understand ourselves better.</p><small>Demo post · Add your own date</small></div></article>
-            <article class="blog-card"><div class="blog-art">🌃</div><div><span class="tag">Anime & culture</span><h3>Why I Love Anime</h3><p>Anime can be a source of creativity, stories and inspiration.</p><small>Demo post · Add your own date</small></div></article>
+    <section id="contact" class="simple-contact">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label">Say hello</div>
+            <h2>Contact <span>Me</span></h2>
           </div>
         </div>
-        <div id="contact">
-          <div class="section-head"><div><div class="section-label">Say hello</div><h2>Contact <span>Me</span></h2></div></div>
-          <div class="contact-box">
-            <h3>Let's create something.</h3>
-            <p>Thanks for visiting AZRAVEN. If you'd like to connect, you can reach me here.</p>
-            <!-- Replace the example email below with an address you are comfortable making public. -->
-            <a class="email" href="mailto:darkrealityacceptthepain@gmail.com">darkrealityacceptthepain@gmail.com</a>
-            <div class="social-row">
-              <a class="social-icon" href="#" aria-label="YouTube">YT</a>
-              <a class="social-icon" href="#" aria-label="Discord">D</a>
-              <a class="social-icon" href="https://github.com/AZRAVEN" aria-label="GitHub">GH</a>
-            </div>
-            <div class="actions"><a class="btn" href="mailto:darkrealityacceptthepain@gmail.com">Let's Connect ↗</a></div>
+        <div class="contact-box">
+          <h3>Let's Connect!</h3>
+          <p>Thanks for visiting my website. Feel free to reach out.</p>
+          <a class="email" href="mailto:darkrealityacceptthepain@gmail.com">darkrealityacceptthepain@gmail.com</a>
+          <div class="social-row">
+            <a class="social-icon" href="#" aria-label="YouTube">YT</a>
+            <a class="social-icon" href="#" aria-label="Discord">D</a>
+            <a class="social-icon" href="https://github.com/AZRAVEN" aria-label="GitHub">GH</a>
           </div>
+          <div class="actions"><a class="btn" href="mailto:darkrealityacceptthepain@gmail.com">Contact Me ↗</a></div>
         </div>
       </div>
     </section>
