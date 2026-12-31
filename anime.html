@@ -1,576 +1,452 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070910">
-<meta name="description" content="AZRAVEN Anime Gallery — Characters, Anime Series and Movies">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
 <title>Anime Gallery | AZRAVEN</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@500;700;800&display=swap');
 
 :root{
-  --bg:#070910;
-  --panel:rgba(15,20,34,.85);
-  --red:#ff3155;
-  --cyan:#38d9ff;
+  --bg:#05070d;
+  --panel:#101522;
+  --red:#ff294d;
+  --cyan:#39d9ff;
   --text:#f4f6fb;
-  --muted:#9ca9bd;
-  --line:rgba(164,185,220,.16);
+  --muted:#98a5b8;
+  --line:rgba(160,180,210,.17);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 
 body{
-  min-height:100vh;
-  color:var(--text);
   background:
-  radial-gradient(ellipse at 12% 8%,rgba(17,111,163,.17),transparent 34rem),
-  radial-gradient(ellipse at 88% 18%,rgba(255,49,85,.13),transparent 30rem),
-  linear-gradient(180deg,#080b14,#05070d 70%,#080b13);
-  font:16px/1.7 Inter,Segoe UI,Arial,sans-serif;
+  radial-gradient(ellipse at 10% 5%,#10233a 0,transparent 35%),
+  radial-gradient(ellipse at 95% 20%,#29101e 0,transparent 35%),
+  var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
 }
 
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,91%);margin:auto}
+a{text-decoration:none;color:inherit}
 
-.topline{
-  height:2px;
-  background:linear-gradient(90deg,transparent,var(--red),var(--cyan),transparent);
+.wrap{
+  width:min(1150px,92%);
+  margin:auto;
 }
 
 header{
+  background:rgba(5,7,13,.9);
+  border-bottom:1px solid var(--line);
   position:sticky;
   top:0;
-  z-index:5;
-  background:rgba(6,9,17,.88);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--line);
+  z-index:10;
+  backdrop-filter:blur(14px);
 }
 
 .nav{
-  min-height:72px;
+  min-height:70px;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   gap:20px;
 }
 
-.brand{
+.logo{
   font:800 1.1rem Orbitron,sans-serif;
   letter-spacing:2px;
 }
 
-.brand b{color:var(--red)}
-.brand i{color:var(--cyan);font-style:normal}
+.logo span{color:var(--red)}
 
-nav{display:flex;gap:22px;flex-wrap:wrap}
+nav{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
 nav a{
-  color:#c5cede;
-  font-size:.85rem;
+  color:#c2cada;
+  font-size:.82rem;
   font-weight:700;
 }
-nav a:hover,nav a.active{color:var(--red)}
+
+nav a:hover{color:var(--red)}
 
 .hero{
-  padding:75px 0 55px;
-  min-height:300px;
-  display:flex;
-  align-items:center;
+  padding:65px 0 55px;
   border-bottom:1px solid var(--line);
-  background:
-  radial-gradient(circle at 80% 30%,rgba(255,49,85,.15),transparent 24rem);
 }
 
-.kicker,.tag{
-  color:var(--cyan);
+.kicker{
+  color:var(--red);
+  letter-spacing:3px;
   font-size:.7rem;
   font-weight:800;
-  letter-spacing:3px;
-  text-transform:uppercase;
 }
 
 h1{
-  font:800 clamp(2.3rem,6vw,4.5rem)/1.08 Orbitron,Inter,sans-serif;
-  letter-spacing:-2px;
-  margin:14px 0;
+  font:800 clamp(2.4rem,6vw,4rem) Orbitron,sans-serif;
+  margin:13px 0;
 }
 
 h1 span,h2 span{color:var(--red)}
 
-.lead{
-  max-width:700px;
-  color:#c6d0df;
-  font-size:1rem;
+.hero p{
+  color:#b6c1d0;
+  max-width:650px;
+  line-height:1.8;
 }
 
-.actions{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-top:23px;
-}
-
-.btn{
-  display:inline-flex;
+.back{
+  display:inline-block;
+  margin-top:22px;
   padding:10px 17px;
   border:1px solid var(--red);
   border-radius:7px;
-  background:rgba(255,49,85,.1);
-  font-size:.84rem;
-  font-weight:800;
-  transition:.2s;
+  color:white;
+  font-size:.8rem;
+  font-weight:700;
 }
 
-.btn:hover{
-  background:var(--red);
-  transform:translateY(-2px);
-}
+main{padding:45px 0 65px}
 
-.btn.alt{
-  border-color:rgba(56,217,255,.5);
-  background:rgba(56,217,255,.07);
-}
+.section{margin-bottom:55px}
 
-.btn.alt:hover{
-  background:var(--cyan);
-  color:#06101a;
-}
-
-/* Main section layout */
-
-.content{padding:48px 0 65px}
-
-.gallery-section{margin-bottom:58px}
-
-.section-heading{
+.heading{
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:end;
   gap:15px;
-  flex-wrap:wrap;
   margin-bottom:20px;
 }
 
-.section-label{
-  color:var(--red);
-  font-size:.7rem;
+.heading small{
+  color:var(--cyan);
   letter-spacing:3px;
-  text-transform:uppercase;
   font-weight:800;
+  font-size:.67rem;
 }
 
-h2{
-  font-size:clamp(1.7rem,4vw,2.4rem);
-  margin:4px 0 0;
-}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}
 
 .view-all{
   color:var(--red);
   font-size:.85rem;
   font-weight:800;
-  transition:.2s;
+  white-space:nowrap;
 }
 
 .view-all:hover{color:var(--cyan)}
 
-/* Character collection */
+/* Horizontal single line */
 
-.character-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:17px;
+.horizontal{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:3px 2px 15px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:thin;
+  scrollbar-color:var(--red) #151a27;
 }
 
-.character-card{
-  overflow:hidden;
+.horizontal::-webkit-scrollbar{height:5px}
+.horizontal::-webkit-scrollbar-thumb{
+  background:var(--red);
+  border-radius:10px;
+}
+
+.item{
+  flex:0 0 190px;
+  scroll-snap-align:start;
   border:1px solid var(--line);
-  border-radius:13px;
+  border-radius:12px;
+  overflow:hidden;
   background:var(--panel);
   transition:.25s;
 }
 
-.character-card:hover{
+.item:hover{
   transform:translateY(-4px);
-  border-color:rgba(56,217,255,.55);
+  border-color:var(--cyan);
 }
 
-.character-image{
-  height:225px;
-  background:linear-gradient(135deg,#102e48,#17132c 58%,#3a1020);
-  overflow:hidden;
+.poster{
+  height:235px;
+  background:linear-gradient(140deg,#112b42,#271325);
 }
 
-.character-image img{
+.poster img{
   width:100%;
   height:100%;
-  display:block;
   object-fit:cover;
+  display:block;
 }
 
-.character-info{padding:14px}
+.info{padding:12px}
 
-.character-info h3{
-  font-size:1rem;
-  margin-bottom:3px;
-}
-
-.character-info p{
-  color:var(--muted);
-  font-size:.78rem;
-}
-
-.character-type{
+.info small{
   color:var(--cyan);
-  font-size:.65rem;
+  font-size:.64rem;
+  letter-spacing:1.5px;
   font-weight:800;
-  letter-spacing:2px;
   text-transform:uppercase;
 }
 
-/* Series and movie collection rows */
-
-.collection-row{
-  display:grid;
-  grid-template-columns:240px 1fr;
-  gap:24px;
-  align-items:center;
-  padding:17px;
-  margin-bottom:16px;
-  border:1px solid var(--line);
-  border-radius:14px;
-  background:var(--panel);
-  transition:.25s;
-}
-
-.collection-row:hover{
-  border-color:rgba(56,217,255,.5);
-  transform:translateY(-3px);
-}
-
-.collection-image{
-  height:155px;
-  overflow:hidden;
-  border-radius:9px;
-  background:#111827;
-}
-
-.collection-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-
-.collection-info h3{
-  font-size:1.35rem;
+.info h3{
+  font-size:.94rem;
   margin:5px 0;
 }
 
-.collection-info p{
+.info p{
   color:var(--muted);
-  font-size:.88rem;
-  max-width:600px;
+  font-size:.75rem;
+  line-height:1.5;
 }
 
-.collection-link{
-  display:inline-block;
-  margin-top:13px;
-  color:var(--cyan);
-  font-size:.84rem;
-  font-weight:800;
+.empty{
+  color:var(--muted);
+  font-size:.85rem;
+  padding:20px;
+  border:1px dashed var(--line);
+  border-radius:10px;
+  min-width:100%;
 }
-
-.collection-link:hover{color:var(--red)}
 
 footer{
   border-top:1px solid var(--line);
   padding:25px 0;
   text-align:center;
-  color:#8190a5;
+  color:var(--muted);
   font-size:.8rem;
 }
 
-footer b{color:var(--red);letter-spacing:1px}
+footer b{color:var(--red)}
 
-/* Responsive */
-
-@media(max-width:850px){
-  .character-grid{grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:760px){
-  .nav{
-    padding:14px 0;
-    flex-direction:column;
-  }
-  .hero{padding:55px 0}
-  .collection-row{grid-template-columns:190px 1fr}
-}
-
-@media(max-width:520px){
+@media(max-width:600px){
+  .nav{flex-direction:column;padding:15px 0}
   nav{justify-content:center;gap:13px}
-  h1{letter-spacing:-1px}
-  .character-grid{grid-template-columns:1fr 1fr;gap:10px}
-  .character-image{height:170px}
-  .character-info{padding:10px}
-  .character-info h3{font-size:.88rem}
-  .collection-row{
-    grid-template-columns:1fr;
-    gap:13px;
-    padding:12px;
-  }
-  .collection-image{height:175px}
-  .collection-info h3{font-size:1.15rem}
+  .hero{padding:45px 0}
+  .item{flex-basis:155px}
+  .poster{height:195px}
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="topline"></div>
-
 <header>
-  <div class="wrap nav">
+<div class="wrap nav">
+  <a href="index.html" class="logo">AZRA<span>VEN</span></a>
 
-    <a class="brand" href="index.html">
-      <i>✦</i> AZRA<b>VEN</b>
-    </a>
-
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="portfolio.html">Portfolio</a>
-      <a href="gaming.html">Gaming</a>
-      <a href="anime.html" class="active">Anime</a>
-      <a href="dark-thoughts.html">Dark Thoughts</a>
-    </nav>
-
-  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="gaming.html">Gaming</a>
+    <a href="anime.html">Anime</a>
+    <a href="dark-thoughts.html">Dark Thoughts</a>
+  </nav>
+</div>
 </header>
 
-<main>
-
-<!-- HERO -->
-
 <section class="hero">
-  <div class="wrap">
-
-    <div class="kicker">Stories beyond reality</div>
-
-    <h1>ANIME <span>GALLERY</span></h1>
-
-    <p class="lead">
-      Explore memorable anime characters, discover amazing series,
-      and find anime movies worth watching.
-    </p>
-
-    <div class="actions">
-      <a class="btn" href="index.html">← Back to Main Website</a>
-      <a class="btn alt" href="mailto:darkrealityacceptthepain@gmail.com">
-        Contact
-      </a>
-    </div>
-
-  </div>
+<div class="wrap">
+  <div class="kicker">EXPLORE THE ANIME WORLD</div>
+  <h1>ANIME <span>GALLERY</span></h1>
+  <p>
+    Explore unforgettable characters, discover anime series
+    and find movies worth watching.
+  </p>
+  <a href="index.html" class="back">← Back to Home</a>
+</div>
 </section>
 
+<main class="wrap">
 
-<section class="content">
-<div class="wrap">
-
-<!-- ANIME CHARACTERS -->
-
-<section class="gallery-section">
-
-  <div class="section-heading">
+<section class="section">
+  <div class="heading">
     <div>
-      <div class="section-label">EXPLORE CHARACTERS</div>
+      <small>EXPLORE CHARACTERS</small>
       <h2>Anime <span>Characters</span></h2>
     </div>
-
-    <a class="view-all" href="characters.html">
-      View All Characters →
-    </a>
+    <a class="view-all" href="characters.html">View All Characters →</a>
   </div>
 
-  <div class="character-grid">
-
-    <a class="character-card" href="male.html">
-      <div class="character-image">
-        <img src="images/male/Shisui.jpg" alt="Shisui Uchiha">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Naruto</div>
-        <h3>Shisui Uchiha</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="male.html">
-      <div class="character-image">
-        <img src="images/male/gojo.jpg" alt="Gojo Satoru">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Jujutsu Kaisen</div>
-        <h3>Gojo Satoru</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="male.html">
-      <div class="character-image">
-        <img src="images/male/itachi.jpg" alt="Itachi Uchiha">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Naruto</div>
-        <h3>Itachi Uchiha</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="male.html">
-      <div class="character-image">
-        <img src="images/male/levi.jpg" alt="Levi Ackerman">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Attack on Titan</div>
-        <h3>Levi Ackerman</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="female.html">
-      <div class="character-image">
-        <img src="images/female/Mikasa.jpg" alt="Mikasa Ackerman">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Attack on Titan</div>
-        <h3>Mikasa Ackerman</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="female.html">
-      <div class="character-image">
-        <img src="images/female/Nezuko.jpg" alt="Nezuko Kamado">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Demon Slayer</div>
-        <h3>Nezuko Kamado</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="female.html">
-      <div class="character-image">
-        <img src="images/female/Yor.jpg" alt="Yor Forger">
-      </div>
-      <div class="character-info">
-        <div class="character-type">Spy x Family</div>
-        <h3>Yor Forger</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-    <a class="character-card" href="female.html">
-      <div class="character-image">
-        <img src="images/female/Marin Kitagawa.jpg" alt="Marin Kitagawa">
-      </div>
-      <div class="character-info">
-        <div class="character-type">My Dress-Up Darling</div>
-        <h3>Marin Kitagawa</h3>
-        <p>Anime Character</p>
-      </div>
-    </a>
-
-  </div>
-
+  <div class="horizontal" id="characterList"></div>
 </section>
 
-
-<!-- ANIME SERIES -->
-
-<section class="gallery-section">
-
-  <div class="section-heading">
+<section class="section">
+  <div class="heading">
     <div>
-      <div class="section-label">WATCHLIST & REVIEWS</div>
+      <small>WATCHLIST & REVIEWS</small>
       <h2>Anime <span>Series</span></h2>
     </div>
-
-    <a class="view-all" href="series.html">
-      View All Series →
-    </a>
+    <a class="view-all" href="series.html">View All Series →</a>
   </div>
 
-  <a class="collection-row" href="series.html">
-
-    <div class="collection-image">
-      <img src="images/cards/series-card.jpg" alt="Anime series collection">
-    </div>
-
-    <div class="collection-info">
-      <div class="tag">AZRAVEN SERIES COLLECTION</div>
-      <h3>Favourite Anime Series</h3>
-      <p>
-        Explore anime series, keep track of what you have watched,
-        and discover your next favourite story.
-      </p>
-      <span class="collection-link">Explore Series →</span>
-    </div>
-
-  </a>
-
+  <div class="horizontal" id="seriesList"></div>
 </section>
 
-
-<!-- ANIME MOVIES -->
-
-<section class="gallery-section">
-
-  <div class="section-heading">
+<section class="section">
+  <div class="heading">
     <div>
-      <div class="section-label">MOVIE COLLECTION & REVIEWS</div>
+      <small>MOVIE COLLECTION</small>
       <h2>Anime <span>Movies</span></h2>
     </div>
-
-    <a class="view-all" href="movies.html">
-      View All Movies →
-    </a>
+    <a class="view-all" href="movies.html">View All Movies →</a>
   </div>
 
-  <a class="collection-row" href="movies.html">
-
-    <div class="collection-image">
-      <img src="images/cards/movies-card.jpg" alt="Anime movie collection">
-    </div>
-
-    <div class="collection-info">
-      <div class="tag">AZRAVEN MOVIE COLLECTION</div>
-      <h3>Favourite Anime Movies</h3>
-      <p>
-        Discover memorable anime films, explore their stories,
-        and read personal reviews and recommendations.
-      </p>
-      <span class="collection-link">Explore Movies →</span>
-    </div>
-
-  </a>
-
-</section>
-
-</div>
+  <div class="horizontal" id="movieList"></div>
 </section>
 
 </main>
 
 <footer>
-  © 2026 <b>AZRAVEN</b> · Built with curiosity.
+© 2026 <b>AZRAVEN</b> · Beyond the Ordinary
 </footer>
+
+<script>
+
+/* =================================
+   CHARACTER LIST
+================================= */
+
+const characters = [
+  {
+    image:"images/female/Marin Kitagawa.jpg",
+    anime:"My Dress-Up Darling",
+    name:"Marin Kitagawa",
+    description:"A vibrant gyaru and secret otaku who cosplays."
+  },
+  {
+    image:"images/male/Shisui.jpg",
+    anime:"Naruto",
+    name:"Shisui Uchiha",
+    description:"A talented shinobi known for his loyalty."
+  },
+  {
+    image:"images/male/gojo.jpg",
+    anime:"Jujutsu Kaisen",
+    name:"Gojo Satoru",
+    description:"A powerful and confident jujutsu sorcerer."
+  },
+  {
+    image:"images/male/itachi.jpg",
+    anime:"Naruto",
+    name:"Itachi Uchiha",
+    description:"A complex shinobi with a mysterious past."
+  },
+  {
+    image:"images/male/levi.jpg",
+    anime:"Attack on Titan",
+    name:"Levi Ackerman",
+    description:"A disciplined and highly skilled soldier."
+  },
+  {
+    image:"images/female/Mikasa.jpg",
+    anime:"Attack on Titan",
+    name:"Mikasa Ackerman",
+    description:"A determined and skilled fighter."
+  },
+  {
+    image:"images/female/Nezuko.jpg",
+    anime:"Demon Slayer",
+    name:"Nezuko Kamado",
+    description:"A kind-hearted girl with unusual abilities."
+  },
+  {
+    image:"images/female/Yor.jpg",
+    anime:"Spy x Family",
+    name:"Yor Forger",
+    description:"A caring family member with a secret identity."
+  }
+];
+
+
+/* =================================
+   SERIES LIST
+   Add your series here
+================================= */
+
+const series = [
+  {
+    image:"images/cards/series-card.jpg",
+    name:"Add Your First Anime Series",
+    description:"Add series information in the series array."
+  }
+];
+
+
+/* =================================
+   MOVIE LIST
+   Add your movies here
+================================= */
+
+const movies = [
+  {
+    image:"images/cards/movies-card.jpg",
+    name:"Add Your First Anime Movie",
+    description:"Add movie information in the movies array."
+  }
+];
+
+
+/* =================================
+   CARD GENERATOR
+================================= */
+
+function createCard(item,type){
+
+  return `
+    <a class="item" href="${
+      type==="character" ? "characters.html" :
+      type==="series" ? "series.html" : "movies.html"
+    }">
+
+      <div class="poster">
+        <img
+          src="${item.image}"
+          alt="${item.name}"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="info">
+        <small>${item.anime || type}</small>
+        <h3>${item.name}</h3>
+        <p>${item.description || ""}</p>
+      </div>
+
+    </a>
+  `;
+}
+
+
+function renderList(elementId,data,type){
+
+  const element=document.getElementById(elementId);
+
+  if(!data.length){
+    element.innerHTML='<div class="empty">Content coming soon.</div>';
+    return;
+  }
+
+  element.innerHTML=data.map(item=>createCard(item,type)).join("");
+}
+
+
+renderList("characterList",characters,"character");
+renderList("seriesList",series,"series");
+renderList("movieList",movies,"movie");
+
+</script>
 
 </body>
 </html>
+
