@@ -171,6 +171,8 @@
     .stat span { color: #c1cada; font-size: .84rem; }
     .projects { background: linear-gradient(180deg, transparent, rgba(12,19,33,.55), transparent); }
     .project-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
+    .project[data-href] { cursor: pointer; }
+    .project[data-href]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .project {
       border: 1px solid var(--line); border-radius: 13px; overflow: hidden;
       background: var(--surface); transition: .28s; min-width: 0;
@@ -300,7 +302,7 @@
             <source src="azraven-intro.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
-          <span class="about-video-caption">AZRAVEN / BEYOND THE ORDINARY</span>
+          <!--span class="about-video-caption">AZRAVEN | Beyond The Ordinary</span-->
         </div>
       </div>
     </section>
@@ -312,10 +314,10 @@
           <p class="section-note">A few creative spaces and ideas. Replace these demo cards with your own projects whenever you're ready.</p>
         </div>
         <div class="project-grid">
-          <article class="project"><div class="project-art"><img src="portfolio.jpg" alt="Personal portfolio project" loading="lazy"></div><div class="project-content"><span class="tag">Web design</span><h3>Personal Portfolio</h3><p>A personal website built to share my work and ideas.</p><a class="project-link" href="#contact">Explore project ↗</a></div></article>
-          <article class="project"><div class="project-art"><img src="gaming.jpg" alt="Gaming setup and interests" loading="lazy"></div><div class="project-content"><span class="tag">Gaming</span><h3>Gaming Universe</h3><p>A place for gaming interests, setups and creative concepts.</p><a class="project-link" href="#contact">Explore project ↗</a></div></article>
-          <article class="project"><div class="project-art"><img src="anime.jpg" alt="Anime gallery" loading="lazy"></div><div class="project-content"><span class="tag">Anime</span><h3>Anime Gallery</h3><p>A collection of favourite anime-inspired visuals.</p><a class="project-link" href="#contact">Explore project ↗</a></div></article>
-          <article class="project"><div class="project-art"><img src="writing.jpg" alt="Writing and dark thoughts" loading="lazy"></div><div class="project-content"><span class="tag">Writing</span><h3>Dark Thoughts</h3><p>Notes, stories and reflections from my corner of the web.</p><a class="project-link" href="#blog">Read the blog ↗</a></div></article>
+          <article class="project" data-href="portfolio.html" tabindex="0" role="link" aria-label="Open Personal Portfolio"><div class="project-art"><img src="portfolio.jpg" alt="Personal portfolio project" loading="lazy"></div><div class="project-content"><span class="tag">Web design</span><h3>Personal Portfolio</h3><p>A personal website built to share my work and ideas.</p><a class="project-link" href="portfolio.html">Explore project ↗</a></div></article>
+          <article class="project" data-href="gaming.html" tabindex="0" role="link" aria-label="Open Gaming Universe"><div class="project-art"><img src="gaming.jpg" alt="Gaming setup and interests" loading="lazy"></div><div class="project-content"><span class="tag">Gaming</span><h3>Gaming Universe</h3><p>A place for gaming interests, setups and creative concepts.</p><a class="project-link" href="gaming.html">Explore project ↗</a></div></article>
+          <article class="project" data-href="anime.html" tabindex="0" role="link" aria-label="Open Anime Gallery"><div class="project-art"><img src="anime.jpg" alt="Anime gallery" loading="lazy"></div><div class="project-content"><span class="tag">Anime</span><h3>Anime Gallery</h3><p>A collection of favourite anime-inspired visuals.</p><a class="project-link" href="anime.html">Explore project ↗</a></div></article>
+          <article class="project" data-href="dark-thoughts.html" tabindex="0" role="link" aria-label="Open Dark Thoughts"><div class="project-art"><img src="writing.jpg" alt="Writing and dark thoughts" loading="lazy"></div><div class="project-content"><span class="tag">Writing</span><h3>Dark Thoughts</h3><p>Notes, stories and reflections from my corner of the web.</p><a class="project-link" href="dark-thoughts.html">Explore project ↗</a></div></article>
         </div>
       </div>
     </section>
@@ -345,5 +347,21 @@
 
   <footer><div class="wrap">© 2026 <b>AZRAVEN</b> · Built with curiosity. All rights reserved.</div></footer>
   <a class="back-top" href="#home" aria-label="Back to top">↑</a>
+
+  <script>
+    document.querySelectorAll('.project[data-href]').forEach(card => {
+      card.addEventListener('click', event => {
+        if (event.target.closest('a')) return;
+        window.location.href = card.dataset.href;
+      });
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          window.location.href = card.dataset.href;
+        }
+      });
+    });
+  </script>
+
 </body>
 </html>
