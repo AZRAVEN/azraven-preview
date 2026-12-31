@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05070d">
+<title>AZRAVEN | Movie Reviews</title>
+<style>
+:root{--bg:#05070d;--panel:#0c111d;--panel2:#111a29;--red:#ff294d;--cyan:#39d9ff;--muted:#9aa7ba;--line:#202b3d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#142137 0,transparent 38%),var(--bg);color:#f4f7fb;font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:23px 0;border-bottom:1px solid var(--line)}.logo{font-weight:900;letter-spacing:3px;color:#fff}.logo span{color:var(--red)}.back{color:var(--muted);font-size:13px}.hero{padding:54px 0 28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:800}.hero h1{font-size:clamp(35px,6vw,64px);margin:10px 0 8px;letter-spacing:-2px}.hero p{color:var(--muted);max-width:650px;line-height:1.7}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 30px}.tools input,.tools select{background:var(--panel);border:1px solid var(--line);color:#fff;padding:13px 15px;border-radius:10px;min-width:190px}.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 16px}.section-title h2{font-size:19px}.section-title small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#3a526f}.poster{height:290px;position:relative;display:flex;align-items:end;padding:20px;background:linear-gradient(145deg,#263b59,#101522 52%,#5c172c);overflow:hidden}.poster:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;top:-65px;right:-60px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05070de8,transparent 75%)}.poster .poster-title{position:relative;z-index:1;font-size:29px;font-weight:900;letter-spacing:2px;text-transform:uppercase;max-width:90%;text-shadow:0 3px 15px #000}.poster .poster-sub{position:absolute;z-index:1;top:18px;left:18px;font-size:10px;letter-spacing:3px;color:#ffffffbd}.card-body{padding:17px}.card h3{margin:0 0 8px;font-size:18px}.meta{font-size:12px;color:var(--muted);line-height:1.7}.ratings{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.pill{font-size:11px;padding:6px 9px;border-radius:20px;background:#172337;color:#dce8f8}.pill.mine{background:#3a1020;color:#ff9bb0}.btn{border:0;border-radius:9px;background:var(--red);color:#fff;padding:11px 15px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.12)}.details{display:none;margin:22px 0 60px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}.details.show{display:block}.detail-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.detail-head h2{font-size:clamp(26px,4vw,40px);margin:5px 0}.close{background:#1b2638;color:white;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}.detail-grid{display:grid;grid-template-columns: minmax(0,1.4fr) minmax(240px,.8fr);gap:25px;margin-top:20px}.detail-poster{min-height:270px;border-radius:14px;background:linear-gradient(145deg,#263b59,#101522 52%,#5c172c);display:flex;align-items:end;padding:24px;font-size:34px;font-weight:900;letter-spacing:2px}.block{background:var(--panel2);padding:17px;border-radius:12px;margin-bottom:13px}.block h3{font-size:13px;color:var(--cyan);letter-spacing:1px;margin:0 0 10px}.block p{color:#c7d0dd;line-height:1.7;margin:0;font-size:14px}.kv{display:grid;grid-template-columns:1fr 1fr;gap:9px}.kv div{font-size:13px;color:#c7d0dd}.kv b{display:block;color:#fff;margin-bottom:4px}.review{font-size:15px!important}.foot{padding:28px 0;color:#657287;font-size:12px;border-top:1px solid var(--line);margin-top:45px}.empty{color:var(--muted);padding:25px;border:1px dashed var(--line);border-radius:12px}@media(max-width:700px){.detail-grid{grid-template-columns:1fr}.poster{height:250px}.top{gap:12px}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.gallery img{width:100%;height:150px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+</style></head>
+<body><div class="wrap">
+<header class="top"><a class="logo" href="index.html">AZRA<span>VEN</span></a><a class="back" href="anime-world.html">← Back to Anime World</a></header>
+<section class="hero"><div class="eyebrow">AZRAVEN CINEMA / YOUR PERSONAL VERDICTS</div><h1>Movie Reviews<span style="color:var(--red)">.</span></h1><p>A personal movie archive. Explore the title, cast, credits, story, and your own review. The sample below uses fictional review text and illustrative rating values for layout demonstration.</p></section>
+<div class="tools"><input id="search" type="search" placeholder="Search movies…" aria-label="Search movies"><select id="genre"><option value="all">All genres</option><option>Sci-Fi</option><option>Thriller</option><option>Action</option><option>Drama</option><option>Animation</option></select></div>
+<div class="section-title"><h2>Featured Movies</h2><small id="count">1 title</small></div><main id="movieGrid" class="grid"></main>
+<section id="detail" class="details" aria-live="polite"></section>
+<footer class="foot">AZRAVEN © Movie opinions and personal ratings belong to the site author. External ratings and credits should be checked before publishing.</footer>
+</div>
+<script>
+// ADD A MOVIE: copy one object inside the movies array and edit its values.
+// Put poster/gallery images in the images/movies/ folder.
+const movies = [
+  {
+    title: "Inception",
+    poster: "images/movies/inception.jpg",
+    releaseDate: "2010-07-16",
+    genre: ["Sci-Fi", "Thriller", "Action"],
+    runtime: "148 min",
+    director: "Christopher Nolan",
+    writer: "Christopher Nolan",
+    cast: ["Leonardo DiCaprio", "Joseph Gordon-Levitt", "Elliot Page"],
+    myRating: 9.5,
+    imdbRating: 8.8,
+    synopsis: "A skilled thief who enters people's dreams is offered a chance to have his criminal record erased. To earn that chance, he must plant an idea inside someone's mind.",
+    myReview: "A clever, ambitious science-fiction thriller with layered storytelling, memorable performances, and striking visuals. The story rewards attention and leaves plenty to think about.",
+    credits: {
+      producer: "Emma Thomas, Christopher Nolan",
+      music: "Hans Zimmer",
+      cinematography: "Wally Pfister",
+      editor: "Lee Smith"
+    },
+    trailer: "https://www.youtube.com/results?search_query=Inception+official+trailer",
+    gallery: [
+      "images/movies/inception-1.jpg",
+      "images/movies/inception-2.jpg"
+    ]
+  }
+];
+
+const grid = document.getElementById('movieGrid');
+const detail = document.getElementById('detail');
+const search = document.getElementById('search');
+const genre = document.getElementById('genre');
+const safe = value => String(value ?? '—');
+const posterHTML = (m, extraClass='') => m.poster
+  ? `<div class="${extraClass}" style="background-image:linear-gradient(0deg,#05070de8,transparent 75%),url('${m.poster}');background-size:cover;background-position:center">${extraClass==='poster' ? `<span class="poster-sub">AZRAVEN SELECTS</span>` : ''}</div>`
+  : `<div class="${extraClass}"><span>${safe(m.title).toUpperCase()}</span></div>`;
+
+function render() {
+  const q = search.value.toLowerCase();
+  const g = genre.value;
+  const list = movies.filter(m => (m.title.toLowerCase().includes(q) || (m.cast || []).join(' ').toLowerCase().includes(q)) && (g === 'all' || (m.genre || []).includes(g)));
+  document.getElementById('count').textContent = list.length + ' title' + (list.length === 1 ? '' : 's');
+  grid.innerHTML = list.length ? list.map((m, i) => `<article class="card">
+    <div class="poster" ${m.poster ? `style="background-image:linear-gradient(0deg,#05070de8,transparent 75%),url('${m.poster}');background-size:cover;background-position:center"` : ''}>
+      <span class="poster-sub">AZRAVEN SELECTS · ${safe(m.releaseDate).slice(0,4)}</span><div class="poster-title">${m.poster ? '' : safe(m.title)}</div>
+    </div><div class="card-body"><h3>${safe(m.title)} (${safe(m.releaseDate).slice(0,4)})</h3>
+    <div class="meta">${(m.genre || []).join(' · ')}<br>${safe(m.runtime)} · ${safe(m.director)}</div>
+    <div class="ratings"><span class="pill mine">★ My rating: ${safe(m.myRating)}/10</span><span class="pill">IMDb: ${safe(m.imdbRating)}/10</span></div>
+    <button class="btn" onclick="showDetails(${i})">View full review</button></div></article>`).join('') : '<div class="empty">No movies found. Try another search or genre.</div>';
+}
+function showDetails(index) {
+  const m = movies[index];
+  const c = m.credits || {};
+  const gallery = (m.gallery || []).filter(Boolean);
+  detail.classList.add('show');
+  detail.innerHTML = `<div class="detail-head"><div><div class="eyebrow">FULL MOVIE PROFILE</div><h2>${safe(m.title)}</h2><div class="meta">${safe(m.releaseDate)} · ${safe(m.runtime)} · ${(m.genre || []).join(' / ')}</div></div><button class="close" onclick="detail.classList.remove('show')">Close ✕</button></div>
+  <div class="detail-grid"><div>${posterHTML(m,'detail-poster')}
+    <div class="block" style="margin-top:14px"><h3>SYNOPSIS</h3><p>${safe(m.synopsis)}</p></div>
+    <div class="block"><h3>MY REVIEW</h3><p class="review">${safe(m.myReview)}</p></div>
+    <div class="block"><h3>CAST</h3><p>${(m.cast || []).join(' · ') || '—'}</p></div>
+    ${gallery.length ? `<div class="block"><h3>GALLERY</h3><div class="gallery">${gallery.map(src=>`<img src="${src}" alt="${safe(m.title)} gallery image" loading="lazy">`).join('')}</div></div>` : ''}
+  </div><aside><div class="block"><h3>RATINGS</h3><div class="kv"><div><b style="color:var(--red)">${safe(m.myRating)}/10</b>My rating</div><div><b>${safe(m.imdbRating)}/10</b>IMDb rating</div></div></div>
+  <div class="block"><h3>MOVIE DETAILS</h3><div class="kv"><div><b>Director</b>${safe(m.director)}</div><div><b>Writer</b>${safe(m.writer)}</div><div><b>Release date</b>${safe(m.releaseDate)}</div><div><b>Runtime</b>${safe(m.runtime)}</div></div></div>
+  <div class="block"><h3>CREDITS</h3><div class="kv"><div><b>Producer</b>${safe(c.producer)}</div><div><b>Music</b>${safe(c.music)}</div><div><b>Cinematography</b>${safe(c.cinematography)}</div><div><b>Editor</b>${safe(c.editor)}</div></div></div>
+  ${m.trailer ? `<a class="btn" href="${m.trailer}" target="_blank" rel="noopener">Watch trailer ↗</a>` : ''}</aside></div>`;
+  detail.scrollIntoView({behavior:'smooth',block:'start'});
+}
+search.addEventListener('input', render); genre.addEventListener('change', render); render();
+</script></body></html>
