@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#05070d">
+<title>Anime World | AZRAVEN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@500;700;800&display=swap');
+:root{--bg:#05070d;--panel:#101522;--red:#ff294d;--cyan:#39d9ff;--text:#f4f6fb;--muted:#9ca9bd;--line:rgba(160,180,210,.17)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 10% 5%,#10233a,transparent 38%),radial-gradient(ellipse at 95% 20%,#29101e,transparent 35%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+header{background:rgba(5,7,13,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.nav{min-height:70px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font:800 1.1rem Orbitron,sans-serif;letter-spacing:2px}
+.logo span{color:var(--red)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#c2cada;font-size:.82rem;font-weight:700}
+nav a:hover{color:var(--red)}
+.hero{padding:58px 0 40px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--cyan);font-size:.7rem;letter-spacing:3px;font-weight:800}
+h1{font:800 clamp(2.2rem,6vw,3.8rem) Orbitron,sans-serif;margin:13px 0}
+h1 span,h2 span{color:var(--red)}
+.hero p{color:#b6c1d0;max-width:650px;line-height:1.8}
+.back{display:inline-block;margin-top:20px;color:var(--cyan);font-size:.85rem;font-weight:700}
+main{padding:42px 0 65px}
+.section{margin-bottom:52px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
+.heading small{color:var(--cyan);letter-spacing:2px;font-size:.67rem;font-weight:800}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-top:4px}
+.view-all{color:var(--red);font-size:.83rem;font-weight:800;white-space:nowrap}
+.view-all:hover{color:var(--cyan)}
+.horizontal{display:flex;gap:15px;overflow-x:auto;padding:3px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--red) #151a27}
+.horizontal::-webkit-scrollbar{height:5px}
+.horizontal::-webkit-scrollbar-thumb{background:var(--red);border-radius:10px}
+.item{flex:0 0 185px;scroll-snap-align:start;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);transition:.2s}
+.item:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.poster{height:220px;background:linear-gradient(140deg,#112b42,#271325)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:12px}
+.info small{color:var(--cyan);font-size:.64rem;letter-spacing:1px;font-weight:800;text-transform:uppercase}
+.info h3{font-size:.93rem;margin:5px 0}
+.info p{color:var(--muted);font-size:.75rem;line-height:1.5}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.85rem;min-width:100%}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:.8rem}
+footer b{color:var(--red)}
+@media(max-width:650px){.nav{flex-direction:column;padding:14px 0}.hero{padding:42px 0 30px}nav{justify-content:center;gap:13px}.item{flex-basis:155px}.poster{height:190px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="index.html" class="logo">AZRA<span>VEN</span></a>
+<nav>
+<a href="index.html">Home</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="gaming.html">Gaming</a>
+<a href="anime.html">Explore</a>
+<a href="dark-thoughts.html">Dark Thoughts</a>
+</nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<div class="kicker">JAPANESE ANIMATION</div>
+<h1>ANIME <span>WORLD</span></h1>
+<p>Explore anime characters, discover memorable movies and series, and read personal reviews.</p>
+<a class="back" href="anime.html">← Back to Explore</a>
+</div></section>
+
+<main class="wrap">
+<section class="section">
+<div class="heading">
+<div><small>EXPLORE CHARACTERS</small><h2>Anime <span>Characters</span></h2></div>
+<a class="view-all" href="characters.html">View All →</a>
+</div>
+<div class="horizontal" id="characterList"></div>
+</section>
+
+<section class="section">
+<div class="heading">
+<div><small>WATCHLIST & REVIEWS</small><h2>Anime <span>Series</span></h2></div>
+<a class="view-all" href="series.html">View All →</a>
+</div>
+<div class="horizontal" id="seriesList"></div>
+</section>
+
+<section class="section">
+<div class="heading">
+<div><small>MOVIE COLLECTION</small><h2>Anime <span>Movies</span></h2></div>
+<a class="view-all" href="movies.html">View All →</a>
+</div>
+<div class="horizontal" id="movieList"></div>
+</section>
+</main>
+
+<footer>© 2026 <b>AZRAVEN</b> · Beyond the Ordinary</footer>
+
+<script>
+// Add new characters inside this list.
+const characters = [
+ {image:"images/female/Marin Kitagawa.jpg",anime:"My Dress-Up Darling",name:"Marin Kitagawa",description:"A vibrant gyaru and secret otaku who cosplays."},
+ {image:"images/male/Shisui.jpg",anime:"Naruto",name:"Shisui Uchiha",description:"A talented shinobi known for his loyalty."},
+ {image:"images/male/gojo.jpg",anime:"Jujutsu Kaisen",name:"Gojo Satoru",description:"A powerful and confident sorcerer."},
+ {image:"images/male/itachi.jpg",anime:"Naruto",name:"Itachi Uchiha",description:"A complex shinobi with a mysterious past."},
+ {image:"images/male/levi.jpg",anime:"Attack on Titan",name:"Levi Ackerman",description:"A disciplined and highly skilled soldier."},
+ {image:"images/female/Mikasa.jpg",anime:"Attack on Titan",name:"Mikasa Ackerman",description:"A determined and skilled fighter."},
+ {image:"images/female/Nezuko.jpg",anime:"Demon Slayer",name:"Nezuko Kamado",description:"A kind-hearted girl with unusual abilities."},
+ {image:"images/female/Yor.jpg",anime:"Spy x Family",name:"Yor Forger",description:"A caring family member with a secret identity."}
+];
+
+// Add series here. Example:
+// {image:"images/series/rezero.jpg",name:"Re:Zero",description:"Your short description."}
+const series = [];
+
+// Add movies here. Example:
+// {image:"images/movies/your-name.jpg",name:"Your Name",description:"Your short description."}
+const movies = [];
+
+function renderCards(id,data,type,link){
+ const target=document.getElementById(id);
+ if(!data.length){
+  target.innerHTML='<div class="empty">Collection coming soon. Add your first '+type+' in the data list.</div>';
+  return;
+ }
+ target.innerHTML=data.map(item=>`
+  <a class="item" href="${link}">
+   <div class="poster"><img src="${item.image}" alt="${item.name}" loading="lazy"></div>
+   <div class="info">
+    <small>${item.anime || type}</small>
+    <h3>${item.name}</h3>
+    <p>${item.description || ""}</p>
+   </div>
+  </a>`).join("");
+}
+renderCards("characterList",characters,"Character","characters.html");
+renderCards("seriesList",series,"Series","series.html");
+renderCards("movieList",movies,"Movie","movies.html");
+</script>
+</body>
+</html>
